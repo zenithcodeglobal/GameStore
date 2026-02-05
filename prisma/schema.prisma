@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  CREATED
+  PAID
+  PROCESSING
+  SUCCESS
+  FAILED
+}
+
+model Order {
+  id              String      @id @default(auto()) @map("_id") @db.ObjectId
+  gameSlug        String
+  gameName        String
+  packageId       String
+  packageName     String
+  amount          Float
+  playerId        String?
+  status          OrderStatus @default(CREATED)
+  paymentGateway  String?
+  paymentId       String?
+  providerOrderId String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@map("orders")
+}
